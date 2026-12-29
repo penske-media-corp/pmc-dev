@@ -10,7 +10,7 @@ services:
       - memcached
       - mysql
       - traefik
-    restart: "unless-stopped"
+    restart: "no"
     labels:
       - traefik.enable=true
       - traefik.http.routers.wp-https.entrypoints=websecure
@@ -46,7 +46,7 @@ services:
 
   memcached:
     image: memcached
-    restart: "unless-stopped"
+    restart: "no"
     labels:
       - "traefik.enable=false"
     networks:
@@ -59,7 +59,7 @@ services:
     # use docker-composer.override.yml to override prefer to use mariadb image
     image: mysql:8.0-oracle
     command: --default-authentication-plugin=mysql_native_password
-    restart: "unless-stopped"
+    restart: "no"
     labels:
       - "traefik.enable=false"
     networks:
@@ -80,7 +80,7 @@ services:
     image: pmc-dev-ssh-agent
     build:
       context: ./docker/ssh-agent
-    restart: "unless-stopped"
+    restart: "no"
     labels:
       - "traefik.enable=false"
     networks:
@@ -106,7 +106,7 @@ services:
     # v3 negotiates the Docker API version; v2.9 hard-pinned API 1.24, which
     # Docker Engine 29.x (min API 1.40) rejects -> provider could not connect.
     image: traefik:v3.7
-    restart: "unless-stopped"
+    restart: "no"
     networks:
       default:
         # We want to reserve this IP for future use
